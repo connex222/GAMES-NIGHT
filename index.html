@@ -894,6 +894,46 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
 }
 </style>
 <link rel="stylesheet" href="assets/visual2/visual2.css?v=20261120-logo-music-fix">
+<style>
+  .tutorial-button {
+    min-height: 44px;
+    padding: 9px 18px;
+    border: 1px solid #f3c776;
+    border-radius: 12px;
+    background: #193854;
+    color: #fff4d5;
+    font: 800 1rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .tutorial-button:hover { background: #254e70; }
+  .tutorial-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  #tutorialDialog {
+    box-sizing: border-box;
+    width: min(900px, calc(100% - 2rem));
+    padding: clamp(12px, 3vw, 24px);
+    border: 1px solid #f3c776;
+    border-radius: 16px;
+    background: #171322;
+    color: #fff4d5;
+  }
+  #tutorialDialog::backdrop { background: rgba(0, 0, 0, .8); }
+  .tutorial-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .tutorial-heading h2 { margin: 0; }
+  #tutorialVideo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 65vh;
+    background: #000;
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -925,6 +965,7 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
       <p class="summary" id="summary" role="status" aria-live="polite">0 of 20 awake</p>
       <p class="wake-elapsed" id="wakeElapsed" aria-live="off">Elapsed: 0:00</p>
       <button class="wake" id="wakeAll" type="button">Wake all games</button>
+      <button class="tutorial-button" id="tutorialButton" type="button" aria-haspopup="dialog">▶ How to Play</button>
       <button id="musicPlayButton" type="button" aria-pressed="false">▶ Play lobby music</button>
       <span id="musicStatus" role="status" aria-live="polite">Music is ready — press Play to hear it.</span>
       <a class="wake-detail-link" href="#wake-status">View all statuses and retry failures</a>
@@ -965,6 +1006,18 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
     <div class="wake-list" id="wakeList" aria-label="Per-game wake-up results"></div>
   </details>
 </div>
+
+<dialog id="tutorialDialog" aria-labelledby="tutorialTitle">
+  <div class="tutorial-heading">
+    <h2 id="tutorialTitle">How to Play</h2>
+    <form method="dialog">
+      <button class="tutorial-button" type="submit" autofocus>Close</button>
+    </form>
+  </div>
+  <video id="tutorialVideo" src="assets/tv-party-games-setup.mp4" controls playsinline preload="none">
+    <a href="assets/tv-party-games-setup.mp4">Open the setup video</a>
+  </video>
+</dialog>
 
 <script>
 /* =========================================================
@@ -1516,6 +1569,21 @@ const musicVolume = document.getElementById("musicVolume");
 const showMusic = document.getElementById("showMusic");
 const musicPlayButton = document.getElementById("musicPlayButton");
 const musicStatus = document.getElementById("musicStatus");
+const tutorialButton = document.getElementById("tutorialButton");
+const tutorialDialog = document.getElementById("tutorialDialog");
+const tutorialVideo = document.getElementById("tutorialVideo");
+let resumeMusicAfterTutorial = false;
+tutorialButton.addEventListener("click", () => {
+  resumeMusicAfterTutorial = !showMusic.paused;
+  tutorialDialog.showModal();
+  showMusic.pause();
+  if (resumeMusicAfterTutorial) musicStatus.textContent = "Lobby music paused";
+  void tutorialVideo.play().catch(() => {});
+});
+tutorialDialog.addEventListener("close", () => {
+  tutorialVideo.pause();
+  if (resumeMusicAfterTutorial && !document.hidden) void playGamesNightMusic();
+});
 showMusic.volume = Number(musicVolume.value) / 100;
 function syncMusicUI() {
   const playing = !showMusic.paused;
@@ -1525,7 +1593,7 @@ function syncMusicUI() {
   if (playing) musicStatus.textContent = "Lobby music playing";
 }
 async function playGamesNightMusic() {
-  if (!musicOn.checked) return;
+  if (!musicOn.checked || tutorialDialog.open) return;
   try {
     await showMusic.play();
     syncMusicUI();
@@ -1571,7 +1639,7 @@ window.addEventListener("load", () => {
 // An initial page click/keypress may unlock playback in browsers, but the
 // explicit Play button above works even when autoplay is denied.
 function tryMusicOnFirstInteraction(e) {
-  if (e.target === musicPlayButton || e.target === musicOn || e.target === musicVolume) return;
+  if (e.target === tutorialButton || e.target === musicPlayButton || e.target === musicOn || e.target === musicVolume) return;
   if (musicOn.checked && showMusic.paused) void playGamesNightMusic();
 }
 document.addEventListener("pointerdown", tryMusicOnFirstInteraction, {once:true});
@@ -1706,5 +1774,5 @@ pickBtn.addEventListener("click", pickGame);
 /* All statuses stay grey until the host presses Wake all games. */
 /* Selection starts on the first game; leave initial focus to the user. */
 </script>
-<script src="assets/collection-fullscreen.js?v=20261114" defer></script></body>
+<script src="assets/collection-fullscreen.js?v=20261204" defer></script></body>
 </html>

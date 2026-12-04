@@ -12,7 +12,10 @@ test("brand logo is a bundled transparent asset", () => {
   assert.ok(existsSync(join(root,"assets/games-night-premium-transparent.png")));
 });
 test("lobby music is bundled and does not request Creative Claw at runtime", () => {
-  assert.match(html, /<audio id="showMusic" src="assets\/games-night-showtime\.wav"/);
+  const lobbyAudio = html.match(/<audio id="showMusic"[^>]*>[\s\S]*?<\/audio>/)?.[0] ?? "";
+  assert.match(lobbyAudio, /<source src="assets\/games-night-funky-showtime\.mp3(?:\?[^"]*)?"/);
+  assert.match(lobbyAudio, /<source src="assets\/games-night-showtime\.wav"/);
+  assert.ok(existsSync(join(root,"assets/games-night-funky-showtime.mp3")));
   assert.ok(existsSync(join(root,"assets/games-night-showtime.wav")));
   assert.doesNotMatch(html, /cdn\.creativeclaw\.co/i);
 });
