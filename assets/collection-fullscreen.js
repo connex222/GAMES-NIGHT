@@ -155,7 +155,7 @@
     if (autoAttempted || active() || !supported() || !event.isTrusted) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
-    if (target.closest('#collection-fullscreen-control, input, textarea, select, a, [contenteditable="true"]')) return;
+    if (target.closest('#collection-fullscreen-control, [aria-haspopup="dialog"], dialog, input, textarea, select, a, [contenteditable="true"]')) return;
     const trigger = target.closest('button, [role="button"], input[type="submit"]');
     if (!trigger || trigger.disabled) return;
     autoAttempted = true;
