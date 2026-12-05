@@ -933,6 +933,8 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
     max-height: 65vh;
     background: #000;
   }
+  .start-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px;grid-column:1/-1}
+  .start-actions .tutorial-button{text-decoration:none;text-align:center}
 </style>
 </head>
 <body>
@@ -961,6 +963,11 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
         </div>
       </div>
     </div>
+    <nav class="start-actions" aria-label="Start here">
+      <a class="tutorial-button" href="#games">Play your games</a>
+      <a class="tutorial-button" href="https://starfall-lanes-1.onrender.com/commanders-academy.html#strike-drill">Try a demo</a>
+      <a class="tutorial-button" href="#how-it-works">How to set up your TV</a>
+    </nav>
     <div class="side" data-status="checking">
       <p class="summary" id="summary" role="status" aria-live="polite">0 of 20 awake</p>
       <p class="wake-elapsed" id="wakeElapsed" aria-live="off">Elapsed: 0:00</p>
@@ -988,9 +995,11 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
   </div>
   <p class="selection-caption" id="selectionCaption" aria-live="polite">Choose a game above to see its details and launch it.</p>
   <ul class="grid featured-grid" id="grid" aria-label="Selected game — full preview"></ul>
+  <p id="pocket-phone-link" hidden><a class="tutorial-button" href="https://dice-games-jx57.onrender.com/">Play Pocket Gamebox on this phone</a></p>
   <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <section class="controls" id="how-it-works" aria-label="Game night controls">
+  <section class="controls" id="how-it-works" aria-label="How to set up your TV">
+    <p><strong>TV setup.</strong> Open Games Night on a smart TV browser or connect a laptop with HDMI. Use an up-to-date browser on each phone and keep every device online. Open a game on the TV, then scan its room QR with each phone or type the room code shown on screen.</p>
     <p>Free hosting may take around a minute to wake. Press <strong>Wake all games</strong> before playing. Optionally keep the servers awake every 10 minutes while this page stays open.</p>
     <label class="toggle"><input type="checkbox" id="keepAwake"> Keep games awake</label>
     <label class="toggle"><input type="checkbox" id="soundOn" checked> Sounds</label>
@@ -1101,7 +1110,7 @@ const GAMES = [
     desc: "Match the colour or the number and race to empty your hand. The TV shows the table and every phone is a private hand, so nobody can peek.",
     play: "One TV and up to 10 phones", motif: "none", logo: "lastcard" },
 
-  { style: "marble", name: "Marble Rush", url: "https://marble-rush.onrender.com/tv.html",
+  { style: "marble", name: "Marble Rush", url: "https://marble-rush.onrender.com/tv",
     tagline: "Ten tracks. One frantic marble championship.",
     desc: "Race through ten original Grand Prix tracks with dynamic cameras, power-ups and spectacular finishes. Watch the race on the TV and join with phones.",
     play: "One TV and 2 to 4 phones", motif: "none", logo: "marble" },
@@ -1117,9 +1126,9 @@ const GAMES = [
     play: "One TV and 1 to 8 phones", motif: "none", logo: "oche",
     cover: "assets/visual2/featured/backgrounds/featured-scene-oche-1600x900.jpg" },
 
-  { style: "pocket", name: "Pocket Gamebox", url: "https://dice-games-jx57.onrender.com",
+  { style: "pocket", name: "Pocket Gamebox", url: "https://pocket-gamebox-multiplayer.onrender.com/multiplayer-seven.html",
     tagline: "Seven dice games. One premium collection.",
-    desc: "Play Gilded Five, Shut the Box, Liar's Dice, Bust or Bank, Generala, Ten of a Kind and Brain Raid. Play solo on a phone or host a shared-TV game with a QR code.",
+    desc: "Play Gilded Five, Shut the Box, Liar's Dice, Bust or Bank, Generala, Ten of a Kind and Brain Raid. Host a shared-TV game here with a QR code, or use the phone edition for solo play.",
     play: "Standalone phone or one TV and 2 to 8 phones", motif: "none", logo: "pocket" },
 
   { style: "quiz", name: "Pub Quiz Powerhouse", url: "https://pub-quiz-powerhouse.onrender.com",
@@ -1134,7 +1143,7 @@ const GAMES = [
 
   { style: "smartalec", name: "Smart Alec", url: "https://smart-alec-w100.onrender.com/tv/",
     tagline: "Big questions. Smart moves. Even bigger laughs.",
-    desc: "An irreverent TV quiz show on a 64-space board. Answer across six categories, win the tokens and take on a 60-second final. Mini-games and Showdowns keep the whole room involved.",
+    desc: "An irreverent TV quiz show on a 40-space board. Answer across six categories, win tokens and take on the final. Simulated Quick games averaged about 23 minutes with four players and 41 with eight.",
     play: "One TV and 2 to 8 phones", motif: "none", logo: "smartalec",
     cover: "assets/visual2/featured/backgrounds/featured-scene-smartalec-1600x900.webp" },
 
@@ -1146,7 +1155,7 @@ const GAMES = [
 
   { style: "starfall", name: "Starfall Lanes", url: "https://starfall-lanes-1.onrender.com/tv.html",
     tagline: "Claim worlds, open hyperlanes, outrun the Solar Storm.",
-    desc: "A space-colony strategy game on a star map across the TV. Command your colony from your phone, complete missions and be first to 15 Influence to become Warden of the Cluster. Bots can fill empty seats or take over if someone drops out.",
+    desc: "A space-colony strategy game on a star map across the TV. Command your colony from your phone, complete missions and build Influence to win. The target depends on the selected mode. Bots can fill empty seats or take over if someone drops out.",
     play: "One TV and 2 to 8 phones", motif: "none", logo: "starfall", faces: "starfall" },
 
   { style: "deck", name: "The Gilded Deck", url: "https://gilded-deck.onrender.com",
@@ -1158,12 +1167,12 @@ const GAMES = [
   { style: "vault", name: "The Vault Job", url: "https://the-vault-job.onrender.com",
     tagline: "One crew. One vault. Plenty of trouble.",
     desc: "A Victorian-inspired heist party game. Gather your crew, outwit the opposition and chase a daring score through a world of brass, intrigue and criminal ambition.",
-    play: "TV and phones", motif: "none", logo: "vault" },
+    play: "One TV and 2 to 6 players’ phones", motif: "none", logo: "vault" },
 
   { style: "tidewater", name: "Tidewater", url: "https://tidewater-gz69.onrender.com",
     tagline: "Take command of the seas",
     desc: "A naval strategy game centred on a shared sea chart. Watch the action unfold on the TV and make your decisions from your phone.",
-    play: "One TV and phones", motif: "none", logo: "tidewater" },
+    play: "One TV and 2 to 8 phones", motif: "none", logo: "tidewater" },
 
 ];
 
@@ -1539,10 +1548,14 @@ function selectGame(index, scrollName = false) {
     gameButtons[i].tabIndex = 0;
   });
   const game = tiles[index].game;
+  document.getElementById("pocket-phone-link").hidden = game.style !== "pocket";
+  try { sessionStorage.setItem("gamesNight.selectedGame", game.style); } catch {}
   selectionCaption.textContent = "NOW SHOWING: " + game.name + " · " + game.tagline + " — select the large tile to play.";
   if (scrollName) gameButtons[index].scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});
 }
-selectGame(0);
+let previousGame = -1;
+try { previousGame = tiles.findIndex(tile => tile.game.style === sessionStorage.getItem("gamesNight.selectedGame")); } catch {}
+selectGame(Math.max(0, previousGame));
 document.getElementById("stripPrev").addEventListener("click", () => gameStrip.scrollBy({left:-Math.max(320,gameStrip.clientWidth*.75),behavior:"smooth"}));
 document.getElementById("stripNext").addEventListener("click", () => gameStrip.scrollBy({left:Math.max(320,gameStrip.clientWidth*.75),behavior:"smooth"}));
 gameStrip.addEventListener("keydown", (e) => {
