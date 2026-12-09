@@ -18,7 +18,7 @@ test("the complete game script parses without syntax errors", () => {
 test("all 21 wake endpoint URLs are unique", () => {
   const expected = [
     "https://dice-games-jx57.onrender.com/",
-    "https://pocket-gamebox-multiplayer.onrender.com/health",
+    "https://dice-games-jx57.onrender.com/health",
     "https://smart-alec-w100.onrender.com/health",
     "https://oche-master.onrender.com/",
     "https://marble-rush.onrender.com/",

@@ -30,7 +30,7 @@ test('official Render destinations and approved logo mirrors are present', () =>
   const find = name => games.find(g => g.name === name);
   assert.equal(find('Smart Alec')?.url, 'https://smart-alec-w100.onrender.com/tv/');
   assert.equal(find('Marble Rush')?.url, 'https://marble-rush.onrender.com/tv');
-  assert.equal(find('Pocket Gamebox')?.url, 'https://pocket-gamebox-multiplayer.onrender.com/multiplayer-seven.html');
+  assert.equal(find('Pocket Gamebox')?.url, 'https://dice-games-jx57.onrender.com/multiplayer-seven.html');
   assert.ok(existsSync(join(root, 'assets/marble-rush-logo.webp')), 'approved Marble Rush logo included');
   assert.ok(existsSync(join(root, 'assets/pocket-gamebox-logo.svg')), 'approved Pocket Gamebox logo included');
   assert.ok(html.includes('marble: "assets/marble-rush-logo.webp"'));
