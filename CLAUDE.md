@@ -12,7 +12,7 @@ Games Night is the launcher page for Shaun's TV + phone party games. The host op
 
 ## How to change the game list
 
-Each game card links to that game's Render address. When adding, removing or renaming a game:
+Each game card links to that game in the arcade (`https://the-games-arcade.onrender.com/<game>/`), which asks for a key once. Pocket Gamebox is free and keeps its own Render address. When adding, removing or renaming a game:
 
 1. Change only the card in `index.html`.
 2. Check the link opens the game's TV screen (some games need a path, e.g. `/tv/` or `/tv.html`).
