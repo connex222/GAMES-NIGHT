@@ -965,7 +965,7 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
     </div>
     <nav class="start-actions" aria-label="Start here">
       <a class="tutorial-button" href="#games">Play your games</a>
-      <a class="tutorial-button" href="https://starfall-lanes-1.onrender.com/commanders-academy.html#strike-drill">Try a demo</a>
+      <a class="tutorial-button" href="https://the-games-arcade.onrender.com/starfall-lanes/commanders-academy.html#strike-drill">Try a demo</a>
       <a class="tutorial-button" href="#how-it-works">How to set up your TV</a>
     </nav>
     <div class="side" data-status="checking">
@@ -1038,25 +1038,25 @@ button.wake:disabled { cursor:progress; filter:brightness(.82) saturate(.76); }
 const WAKE_SERVICES = [
   { name: "Pocket Gamebox",      style: "pocket",   url: "https://dice-games-jx57.onrender.com/" },
   { name: "Pocket Gamebox TV multiplayer", style: "pocket-multiplayer", url: "https://dice-games-jx57.onrender.com/health" },
-  { name: "Smart Alec",          style: "smartalec",  url: "https://smart-alec-w100.onrender.com/health" },
-  { name: "OCHE",                style: "oche",       url: "https://oche-master.onrender.com/" },
-  { name: "Marble Rush",         style: "marble",   url: "https://marble-rush.onrender.com/" },
-  { name: "Forger's Finger",     style: "forgers",    url: "https://forgers-fingers-1.onrender.com/" },
-  { name: "Cyber Cypher",        style: "cyber",      url: "https://cyber-cypher-j2ry.onrender.com/healthz" },
-  { name: "The Vault Job",       style: "vault",      url: "https://the-vault-job.onrender.com/healthz" },
-  { name: "Aether & Deception",  style: "aether",     url: "https://aether-deception.onrender.com/health" },
-  { name: "Iron Crown",          style: "iron",       url: "https://iron-crown-main.onrender.com/health" },
-  { name: "Starfall Lanes",      style: "starfall",   url: "https://starfall-lanes-1.onrender.com/health" },
-  { name: "Five Crowns",         style: "fivecrowns", url: "https://five-crowns-7225.onrender.com/healthz" },
-  { name: "RAGNAGROK",           style: "ragnagrok",  url: "https://ragnagrok-2.onrender.com/healthz" },
-  { name: "Tidewater",           style: "tidewater",  url: "https://tidewater-gz69.onrender.com/health" },
-  { name: "Stackhouse Social",   style: "stack",      url: "https://stackhouse-m50w.onrender.com/health" },
-  { name: "The Gilded Deck",     style: "deck",       url: "https://gilded-deck.onrender.com/health" },
-  { name: "Last Card",           style: "lastcard",   url: "https://last-card-kdjt.onrender.com/healthz" },
-  { name: "Gilded Five",         style: "gilded",     url: "https://gilded-five-phone.onrender.com/health" },
-  { name: "Ecky Thump",          style: "ecky",       url: "https://ecky-thump.onrender.com/api/health" },
-  { name: "NOGGIN",              style: "noggin",     url: "https://noggin-0u32.onrender.com/health" },
-  { name: "Pub Quiz Powerhouse", style: "quiz",       url: "https://pub-quiz-powerhouse.onrender.com/healthz" }
+  { name: "Smart Alec",          style: "smartalec",  url: "https://the-games-arcade.onrender.com/smart-alec/tv/" },
+  { name: "OCHE",                style: "oche",       url: "https://the-games-arcade.onrender.com/oche-master/tv" },
+  { name: "Marble Rush",         style: "marble",   url: "https://the-games-arcade.onrender.com/marble-rush/tv" },
+  { name: "Forger's Finger",     style: "forgers",    url: "https://the-games-arcade.onrender.com/forgers-fingers/tv" },
+  { name: "Cyber Cypher",        style: "cyber",      url: "https://the-games-arcade.onrender.com/cyber-cypher/" },
+  { name: "The Vault Job",       style: "vault",      url: "https://the-games-arcade.onrender.com/the-vault-job/" },
+  { name: "Aether & Deception",  style: "aether",     url: "https://the-games-arcade.onrender.com/aether-deception/" },
+  { name: "Iron Crown",          style: "iron",       url: "https://the-games-arcade.onrender.com/iron-crown/" },
+  { name: "Starfall Lanes",      style: "starfall",   url: "https://the-games-arcade.onrender.com/starfall-lanes/tv.html" },
+  { name: "Five Crowns",         style: "fivecrowns", url: "https://the-games-arcade.onrender.com/five-crowns/" },
+  { name: "RAGNAGROK",           style: "ragnagrok",  url: "https://the-games-arcade.onrender.com/ragnagrok/" },
+  { name: "Tidewater",           style: "tidewater",  url: "https://the-games-arcade.onrender.com/tidewater/" },
+  { name: "Stackhouse Social",   style: "stack",      url: "https://the-games-arcade.onrender.com/stackhouse/" },
+  { name: "The Gilded Deck",     style: "deck",       url: "https://the-games-arcade.onrender.com/gilded-deck/" },
+  { name: "Last Card",           style: "lastcard",   url: "https://the-games-arcade.onrender.com/last-card/tv" },
+  { name: "Gilded Five",         style: "gilded",     url: "https://the-games-arcade.onrender.com/gilded-five/" },
+  { name: "Ecky Thump",          style: "ecky",       url: "https://the-games-arcade.onrender.com/ecky-thump/" },
+  { name: "NOGGIN",              style: "noggin",     url: "https://the-games-arcade.onrender.com/noggin/tv/" },
+  { name: "Pub Quiz Powerhouse", style: "quiz",       url: "https://the-games-arcade.onrender.com/pub-quiz-powerhouse/tv" }
 ];
 
 /* =========================================================
@@ -1069,58 +1069,58 @@ const WAKE_SERVICES = [
    motif   : hex | dice | bang | spark | quiz | spade | cards
    ========================================================= */
 const GAMES = [
-  { style: "aether", name: "Aether & Deception", url: "https://aether-deception.onrender.com",
+  { style: "aether", name: "Aether & Deception", url: "https://the-games-arcade.onrender.com/aether-deception/",
     tagline: "Secrets beneath the brass and steam",
     desc: "A steampunk social-deduction game where hidden loyalties, curious inventions and clever bluffing decide the night. Follow the unfolding mystery on the TV while each player makes private choices on their phone.",
     play: "One TV and 5 to 10 phones", motif: "none", logo: "aether" },
 
-  { style: "cyber", name: "Cyber Cypher", url: "https://cyber-cypher-j2ry.onrender.com",
+  { style: "cyber", name: "Cyber Cypher", url: "https://the-games-arcade.onrender.com/cyber-cypher/",
     tagline: "Trust no signal. Crack every code.",
     desc: "A cyberpunk word-spy battle on a shared 5 × 5 grid. Give one-word clues, find your crew’s agents and avoid the devastating Zero Day.",
     play: "One TV and 2 to 10 phones", motif: "none", logo: "cyber" },
 
-  { style: "ecky", name: "Ecky Thump", url: "https://ecky-thump.onrender.com",
+  { style: "ecky", name: "Ecky Thump", url: "https://the-games-arcade.onrender.com/ecky-thump/",
     tagline: "The Social Club",
     desc: "Five ways to cause mayhem: Card Clash, Quick Wit, Context Collapse, Double Trouble and The Last Laugh. Write outrageous answers, vote for the funniest and let the Northern host run the show.",
     play: "3 to 12 invited players · phones, with an optional TV", motif: "none", logo: "ecky" },
 
-  { style: "fivecrowns", name: "Five Crowns", url: "https://five-crowns-7225.onrender.com",
+  { style: "fivecrowns", name: "Five Crowns", url: "https://the-games-arcade.onrender.com/five-crowns/",
     tagline: "A royal table awaits",
     desc: "Gather around a shared TV playing table with premium tiles and Noble House characters. Follow the action on the big screen while you play using your phone.",
     play: "One TV and phones", motif: "none", logo: "fivecrowns" },
 
-  { style: "forgers", name: "Forger's Finger", url: "https://forgers-fingers-1.onrender.com",
+  { style: "forgers", name: "Forger's Finger", url: "https://the-games-arcade.onrender.com/forgers-fingers/tv",
     tagline: "Trust the evidence. Question the forger.",
     desc: "Draw terrible masterpieces, disguise convincing forgeries and gamble your guineas in a lively gallery auction. The TV reveals the art; phones are brushes and bidding paddles.",
     play: "One TV and 3 to 8 phones · Family or After Hours", motif: "none", logo: "forgers" },
 
-  { style: "gilded", name: "Gilded Five", url: "https://gilded-five-phone.onrender.com",
+  { style: "gilded", name: "Gilded Five", url: "https://the-games-arcade.onrender.com/gilded-five/",
     tagline: "All that glitters rolls.",
     desc: "Roll five dice, hold the best and fill your scorecard on the green-felt table. Bet chips on other players’ turns, play house-rule cards, and roll a Gilded Five to scoop the jackpot. Learner and Junior seats help younger players.",
     play: "One TV and phones, 1 to 8 players", motif: "none", logo: "gilded" },
 
-  { style: "iron", name: "Iron Crown", url: "https://iron-crown-main.onrender.com",
+  { style: "iron", name: "Iron Crown", url: "https://the-games-arcade.onrender.com/iron-crown/",
     tagline: "A Victorian railway empire",
     desc: "Build rival railway empires across three eras of steam, iron and electricity. Plan your moves in secret on your phone, chase secret route tickets and race to the Prestige target. Computer players can fill empty seats.",
     pills: ["Quick · 8 rounds", "Standard · 12 rounds", "Advanced · events & perks"],
     play: "One TV and 2 to 8 phones", motif: "none", logo: "iron", faces: "iron" },
 
-  { style: "lastcard", name: "Last Card", url: "https://last-card-kdjt.onrender.com",
+  { style: "lastcard", name: "Last Card", url: "https://the-games-arcade.onrender.com/last-card/tv",
     tagline: "A colour-matching party card game",
     desc: "Match the colour or the number and race to empty your hand. The TV shows the table and every phone is a private hand, so nobody can peek.",
     play: "One TV and up to 10 phones", motif: "none", logo: "lastcard" },
 
-  { style: "marble", name: "Marble Rush", url: "https://marble-rush.onrender.com/tv",
+  { style: "marble", name: "Marble Rush", url: "https://the-games-arcade.onrender.com/marble-rush/tv",
     tagline: "Ten tracks. One frantic marble championship.",
     desc: "Race through ten original Grand Prix tracks with dynamic cameras, power-ups and spectacular finishes. Watch the race on the TV and join with phones.",
     play: "One TV and 2 to 4 phones", motif: "none", logo: "marble" },
 
-  { style: "noggin", name: "NOGGIN", url: "https://noggin-0u32.onrender.com/tv/",
+  { style: "noggin", name: "NOGGIN", url: "https://the-games-arcade.onrender.com/noggin/tv/",
     tagline: "Quick brains. Big laughs.",
     desc: "The living-room game show: roll round a 28-space board, take on seven party-game libraries and corner Showdowns, then win the Sparks in Last Orders.",
     play: "One TV and 2 to 8 phones", motif: "none", logo: "noggin" },
 
-  { style: "oche", name: "OCHE", url: "https://oche-master.onrender.com/tv",
+  { style: "oche", name: "OCHE", url: "https://the-games-arcade.onrender.com/oche-master/tv",
     tagline: "Your darts night. Your big-screen board.",
     desc: "Turn your living room into a darts night with a full-size TV board and phones as controllers. Throw with a motion flick or touchscreen swipe, with 501, Cricket, Shanghai and more.",
     play: "One TV and 1 to 8 phones", motif: "none", logo: "oche",
@@ -1131,45 +1131,45 @@ const GAMES = [
     desc: "Play Gilded Five, Shut the Box, Liar's Dice, Bust or Bank, Generala, Ten of a Kind and Brain Raid. Host a shared-TV game here with a QR code, or use the phone edition for solo play.",
     play: "Standalone phone or one TV and 2 to 8 phones", motif: "none", logo: "pocket" },
 
-  { style: "quiz", name: "Pub Quiz Powerhouse", url: "https://pub-quiz-powerhouse.onrender.com",
+  { style: "quiz", name: "Pub Quiz Powerhouse", url: "https://the-games-arcade.onrender.com/pub-quiz-powerhouse/tv",
     tagline: "The ultimate pub quiz experience",
     desc: "A proper quiz night, with teams answering on their phones. Play Classic Pub Quiz, where every right answer scores the same, or TV Game Show, with speed bonuses and first-to-buzz rounds.",
     play: "TV and phones, play in teams", motif: "none", logo: "quiz" },
 
-  { style: "ragnagrok", name: "RAGNAGROK", url: "https://ragnagrok-2.onrender.com",
+  { style: "ragnagrok", name: "RAGNAGROK", url: "https://the-games-arcade.onrender.com/ragnagrok/",
     tagline: "The Last Garden Show",
     desc: "The Norse apocalypse reaches a very English garden show. Secretly plan on your phone, compete across a 19-hex garden, and chase the Golden Flamingo before the neighbourhood goes up in flames.",
     play: "One TV and 2 to 8 phones", motif: "none", logo: "ragnagrok" },
 
-  { style: "smartalec", name: "Smart Alec", url: "https://smart-alec-w100.onrender.com/tv/",
+  { style: "smartalec", name: "Smart Alec", url: "https://the-games-arcade.onrender.com/smart-alec/tv/",
     tagline: "Big questions. Smart moves. Even bigger laughs.",
     desc: "An irreverent TV quiz show on a 40-space board. Answer across six categories, win tokens and take on the final. Simulated Quick games averaged about 23 minutes with four players and 41 with eight.",
     play: "One TV and 2 to 8 phones", motif: "none", logo: "smartalec",
     cover: "assets/visual2/featured/backgrounds/featured-scene-smartalec-1600x900.webp" },
 
-  { style: "stack", name: "Stackhouse Social", url: "https://stackhouse-m50w.onrender.com",
+  { style: "stack", name: "Stackhouse Social", url: "https://the-games-arcade.onrender.com/stackhouse/",
     tagline: "Your table awaits",
     desc: "Ten original card and tile games in one gold-and-teal lounge. Take on computer opponents, or host a private table and send a friend the room code.",
     pills: ["Stack Run", "Phase Quest", "Tile Royale", "Low Glow", "Eight Shift", "+5 more"],
     play: "Solo with bots or private tables of 2 to 6 · optional TV spectator", motif: "none", logo: "stack", faces: "stack" },
 
-  { style: "starfall", name: "Starfall Lanes", url: "https://starfall-lanes-1.onrender.com/tv.html",
+  { style: "starfall", name: "Starfall Lanes", url: "https://the-games-arcade.onrender.com/starfall-lanes/tv.html",
     tagline: "Claim worlds, open hyperlanes, outrun the Solar Storm.",
     desc: "A space-colony strategy game on a star map across the TV. Command your colony from your phone, complete missions and build Influence to win. The target depends on the selected mode. Bots can fill empty seats or take over if someone drops out.",
     play: "One TV and 2 to 8 phones", motif: "none", logo: "starfall", faces: "starfall" },
 
-  { style: "deck", name: "The Gilded Deck", url: "https://gilded-deck.onrender.com",
+  { style: "deck", name: "The Gilded Deck", url: "https://the-games-arcade.onrender.com/gilded-deck/",
     tagline: "The night is yours.",
     desc: "A private card room on the TV, with your cards kept hidden on your phone. Pick one of 16 characters, choose a game for the table and play for chips, never real money.",
     pills: ["♠ Texas Hold’em", "♦ Omaha", "♣ Five-Card Draw", "♥ Blackjack", "♦ Three-Card Brag"],
     play: "One TV and phones, 2 or more players", motif: "none", logo: "deck", faces: "deck" },
 
-  { style: "vault", name: "The Vault Job", url: "https://the-vault-job.onrender.com",
+  { style: "vault", name: "The Vault Job", url: "https://the-games-arcade.onrender.com/the-vault-job/",
     tagline: "One crew. One vault. Plenty of trouble.",
     desc: "A Victorian-inspired heist party game. Gather your crew, outwit the opposition and chase a daring score through a world of brass, intrigue and criminal ambition.",
     play: "One TV and 2 to 6 players’ phones", motif: "none", logo: "vault" },
 
-  { style: "tidewater", name: "Tidewater", url: "https://tidewater-gz69.onrender.com",
+  { style: "tidewater", name: "Tidewater", url: "https://the-games-arcade.onrender.com/tidewater/",
     tagline: "Take command of the seas",
     desc: "A naval strategy game centred on a shared sea chart. Watch the action unfold on the TV and make your decisions from your phone.",
     play: "One TV and 2 to 8 phones", motif: "none", logo: "tidewater" },
